@@ -1,0 +1,290 @@
+// Everything on the page comes from this file.
+// Add, remove or reorder projects here; index.html doesn't need to change.
+//
+// tags: which pads on the board a project lights up (ids from `filters`).
+// media.type: "img" (with src/alt), "code" (text), or "fpga" (built-in drawing).
+// In `featured`, stack items are read as a sentence ("Built with A, B and C."), so add "a"/"an" where it reads better.
+
+const RAW = "https://raw.githubusercontent.com/notthepotato";
+const GH = "https://github.com/notthepotato";
+
+window.PORTFOLIO = {
+  name: "notthepotato",
+  github: GH,
+
+  filters: [
+    { id: "esp32", label: "ESP32" },
+    { id: "rp2", label: "RP2040/2350", long: "RP2040 / RP2350" },
+    { id: "fpga", label: "FPGA" },
+    { id: "pcb", label: "PCB design" },
+    { id: "klipper", label: "Klipper" },
+    { id: "linux", label: "Linux" },
+    { id: "cad", label: "3D CAD" },
+    { id: "games", label: "Game dev" },
+  ],
+
+  featured: [
+    {
+      title: "Mini-Cyberdeck",
+      lead: "A Raspberry Pi 5 deck in a waterproof case, with a terminal UI I wrote for it.",
+      body:
+        "It runs from two 12 V cells through a 5 V buck converter straight into the GPIO header. " +
+        "The UI boots like a BIOS, then gives you system dashboards, a fan tachometer read off a GPIO pin, " +
+        "network and Wi-Fi survey tools for my own network, a USB serial console for a Bus Pirate or ESP32, " +
+        "and a few desk tools. It scales from a 40 × 12 terminal up to a full monitor.",
+      stack: ["Python", "a Raspberry Pi 5", "lgpio for the fan tachometer", "a 3D-printed frame"],
+      tags: ["linux", "cad"],
+      links: [
+        { label: "Code on GitHub", href: `${GH}/Mini-Cyberdeck` },
+        { label: "Printables model", href: "https://www.printables.com/model/1882946-mini-cyber-deck" },
+      ],
+      media: {
+        type: "img",
+        src: `${RAW}/Mini-Cyberdeck/master/docs/IMG_3490.jpg`,
+        alt: "The cyberdeck open on a desk: a 5-inch screen showing a BIOS-style boot list above a row of USB ports and a fan, and a red-backlit keyboard in the lid.",
+        fit: "cover",
+        position: "100% 50%",
+        ratio: "8 / 9",
+        caption: "The deck open on my desk, booting into CYBERDECK.",
+      },
+    },
+    {
+      title: "CYD Human Detector",
+      lead: "A handheld radar scope built from an ESP32 touchscreen board and a 24 GHz radar.",
+      body:
+        "It tracks up to three people by distance and angle, draws their trails on a radar-style display, " +
+        "logs each arrival and departure to an SD card, and works out by itself which of three radar modules " +
+        "is plugged in. The radar frame parsers have unit tests that run on a PC and in GitHub Actions on every push.",
+      stack: ["C++", "PlatformIO", "an ESP32-2432S028R", "RD-03D, LD2450 or LD2410B radar modules", "GitHub Actions"],
+      tags: ["esp32"],
+      links: [{ label: "Code on GitHub", href: `${GH}/CYD-Human-Detector` }],
+      media: {
+        type: "img",
+        src: `${RAW}/CYD-Human-Detector/master/docs/images/radar.gif`,
+        alt: "Animated radar screen: three numbered red dots walk in from the far edge leaving fading trails while the target list updates.",
+        fit: "contain",
+        ratio: "4 / 3",
+        caption: "Three people tracked by an RD-03D, drawn by the firmware's own rendering code.",
+      },
+    },
+    {
+      title: "PicoRV Lab",
+      lead: "Practice RISC-V assembly on the real RISC-V core of a Raspberry Pi Pico 2 W, from a web page the Pico serves itself.",
+      body:
+        "Core 0 (Arm) runs Wi-Fi, the web server and the debugger. Core 1 is switched to its Hazard3 RISC-V core " +
+        "at runtime and runs your program in user mode, fenced in by the PMP, so a bad pointer gives you an " +
+        "explained fault instead of a crashed board. Single-step and back-step work by decoding each instruction " +
+        "and planting breakpoints, because Hazard3 has no hardware single-step.",
+      stack: ["C", "the Pico SDK", "RISC-V assembly", "WebSockets", "a JavaScript front end"],
+      tags: ["rp2"],
+      links: [{ label: "Code on GitHub", href: `${GH}/picorv-lab` }],
+      media: {
+        type: "code",
+        caption: "A program you could run on it. Venus-style ecalls work as they do in Venus.",
+        text: [
+          "# add up 1..10 on the Hazard3 core",
+          "    li   t0, 0          # sum",
+          "    li   t1, 1          # i",
+          "    li   t2, 11",
+          "loop:",
+          "    add  t0, t0, t1",
+          "    addi t1, t1, 1",
+          "    bne  t1, t2, loop",
+          "",
+          "    mv   a1, t0",
+          "    li   a0, 1          # print_int",
+          "    ecall",
+          "    li   a0, 10         # exit",
+          "    ecall",
+        ].join("\n"),
+      },
+    },
+    {
+      title: "THE BIOS Deck",
+      lead: "A tiny USB macro pad that gets you into the BIOS.",
+      body:
+        "Pick the motherboard brand on the OLED with the rotary encoder, plug it in and reboot. It shows up as a " +
+        "USB keyboard and keeps tapping that brand's setup key through the boot screen, so you never miss the window. " +
+        "I designed the board in Altium around an RP2040-Zero, with an OLED, an encoder, two Cherry MX switches " +
+        "and broken-out GPIO for later.",
+      stack: ["Altium Designer", "an RP2040-Zero", "USB HID", "an I²C OLED"],
+      tags: ["pcb", "rp2"],
+      links: [{ label: "Board files on GitHub", href: `${GH}/THE-Bios-Deck` }],
+      media: {
+        type: "img",
+        src: `${RAW}/THE-Bios-Deck/master/docs/Top-View.png`,
+        alt: "3D render of the top of the BIOS Deck Lite PCB: an RP2040-Zero footprint, a rotary encoder and two key switches, with silkscreen labels for SDA, SCL, 3V3, 5V and GND.",
+        fit: "contain",
+        ratio: "4 / 3",
+        caption: "Top of the BIOS Deck Lite v1.0 board.",
+      },
+    },
+    {
+      title: "Game-driven buck converter",
+      lead: "An FPGA game that decides whether a switching regulator stays on.",
+      body:
+        "On a DE2-115 board (Cyclone IV E), a Flappy Bird-style game runs on a VGA monitor while the FPGA also " +
+        "drives a buck converter. Keep flying and the output holds; crash and it drops out or goes unstable. " +
+        "The output voltage is read back through an ADC and drawn on the same screen as the score. " +
+        "It works end to end on the board.",
+      stack: ["Verilog", "Quartus", "a DE2-115 (Cyclone IV E)", "VGA", "an ADC", "a buck converter"],
+      tags: ["fpga"],
+      note: "Team project for my digital logic lab, so there's no public repo.",
+      links: [],
+      media: {
+        type: "fpga",
+        caption: "Illustration of the game screen. The real one runs on a VGA monitor.",
+      },
+    },
+    {
+      title: "AFC Spool Suite",
+      lead: "Add-ons for the Armored Turtle filament changer on Klipper, installed with one script.",
+      body:
+        "When a spool runs out, it keeps printing until the end of the filament reaches the toolhead and then " +
+        "loads a backup lane, instead of pulling a metre of filament back out. Backup lanes can pick themselves by " +
+        "material and color, Spoolman asks which spool you just loaded, and a neon KlipperScreen panel shows every " +
+        "lane. A Windows tool syncs the lanes into PrusaSlicer. If an AFC update changes something the suite hooks " +
+        "into, it switches itself off and AFC carries on as normal.",
+      stack: ["Python", "Klipper", "Moonraker", "KlipperScreen", "Spoolman"],
+      tags: ["klipper"],
+      links: [{ label: "Code on GitHub", href: `${GH}/AFC-Spool-Suite` }],
+      media: {
+        type: "img",
+        src: `${RAW}/AFC-Spool-Suite/master/docs/images/panel_mockup.png`,
+        alt: "KlipperScreen spool panel: four lane tiles showing filament color, material, grams left and status (finishing, ready, low), with buttons for finishing spools, unloading and the spool menu.",
+        fit: "contain",
+        ratio: "5 / 3",
+        caption: "Mockup of the KlipperScreen spool panel in the default neon theme.",
+      },
+    },
+    {
+      title: "Pirate Audio Bluetooth",
+      lead: "Turns a Raspberry Pi with a Pirate Audio board into Bluetooth headphones for an iPhone, and a music player of its own.",
+      body:
+        "The Pi's screen shows the song and album art, and the four buttons drive both the phone and a menu for " +
+        "the Pi's own library. A web page handles uploading and downloading music and checks Apple Music playlists " +
+        "against what's on the Pi. If the Pi can't find a Wi-Fi network it knows, it starts its own hotspot so you " +
+        "can always get back in. One script installs it, and another undoes exactly what it changed.",
+      stack: ["Python", "BlueZ", "BlueALSA", "Mopidy", "NetworkManager"],
+      tags: ["linux"],
+      links: [{ label: "Code on GitHub", href: `${GH}/pirate-audio-bluetooth` }],
+      media: {
+        type: "img",
+        src: `${RAW}/pirate-audio-bluetooth/master/docs/screens.png`,
+        alt: "Eight screens from the add-on: now playing with album art, the music menu, song list, connecting, a pairing code, the info screen, and a volume overlay.",
+        fit: "contain",
+        ratio: "15 / 8",
+        caption: "Screens from the Pirate Audio's display.",
+      },
+    },
+  ],
+
+  more: [
+    {
+      title: "Switchover",
+      href: `${GH}/project-switchover`,
+      about:
+        "A USB stick that moves files, browser data, Wi-Fi networks, settings and an app list from Windows to Linux, " +
+        "and doubles as a multi-ISO boot stick with its own GRUB menu. Early: the migration tool has a full test " +
+        "suite, but it hasn't run on real hardware yet.",
+      stack: ["Python", "GRUB", "Secure Boot"],
+      tags: ["linux"],
+    },
+    {
+      title: "Road Scanner",
+      href: `${GH}/IOS-Police-Scanner`,
+      about:
+        "An iPhone app that speaks alerts for mapped speed and plate-reader cameras through CarPlay, paired with an " +
+        "ESP32 sensor that listens for police Bluetooth gear and logs it to SD. GitHub Actions builds both the app " +
+        "and the firmware, so no Mac is needed.",
+      stack: ["SwiftUI", "C++", "ESP32", "Bluetooth LE", "GitHub Actions"],
+      tags: ["esp32"],
+    },
+    {
+      title: "STM8 SWIM programmer",
+      href: `${GH}/STM8-Motoron-firmware-dumper-`,
+      about:
+        "A port of esp-stlink to the ESP32-S3 in an M5 Cardputer, so stm8flash can read STM8 chips over SWIM " +
+        "without an ST-Link. Every cycle-counted timing constant was re-timed for the faster chip.",
+      stack: ["C++", "ESP32-S3", "PlatformIO"],
+      tags: ["esp32"],
+    },
+    {
+      title: "DIY-Toaster",
+      href: `${GH}/DIY-Toaster`,
+      about:
+        "Electronics for my protogen helmet, built on ProtoESP, with a power distribution board I designed " +
+        "and a controller in progress.",
+      stack: ["C", "ESP32", "PCB design"],
+      tags: ["esp32", "pcb"],
+    },
+    {
+      title: "GBS-Models",
+      href: `${GH}/GBS-Models`,
+      about: "3D models I've made or collected, including parts for Teensy 4.1 and PocketBeagle boards.",
+      stack: ["3D CAD"],
+      tags: ["cad"],
+    },
+    {
+      title: "Verilog-Code-Base",
+      href: `${GH}/Verilog-Code-Base`,
+      about: "Labs and homework from my digital logic class.",
+      stack: ["Verilog", "SystemVerilog"],
+      tags: ["fpga"],
+    },
+    {
+      title: "CPP-Code-Base",
+      href: `${GH}/CPP-Code-Base`,
+      about: "C++ coursework, plus snippets from earlier Arduino projects.",
+      stack: ["C++"],
+      tags: [],
+    },
+  ],
+
+  bench: [
+    {
+      title: "Voron Trident and Delta Flyer",
+      about:
+        "A Voron Trident I built myself, now moving to a BTT Kraken board with 48 V motor power, and a Delta Flyer. " +
+        "Both run Klipper, and one of them feeds from an AFC Box Turtle filament changer.",
+      stack: ["Klipper", "A4T toolhead", "BTT Kraken"],
+      tags: ["klipper"],
+    },
+    {
+      title: "Hybrid thermal night-vision goggles",
+      about:
+        "A cheap, mostly DIY thermal and night-vision hybrid for a dark indoor airsoft field, using microcontrollers " +
+        "I already have and a housing I'm modeling myself.",
+      stack: ["Microcontrollers", "Thermal imaging", "3D CAD"],
+      tags: ["cad"],
+    },
+    {
+      title: "Jarvis",
+      about: "An assistant that works anywhere, not just at home, running on a Raspberry Pi 5 with Claude as the backend.",
+      stack: ["Raspberry Pi 5", "Claude"],
+      tags: ["linux"],
+    },
+    {
+      title: "SYSTEM OVERRIDE",
+      about:
+        "A Roblox FPS where every player picks one hack, like a wall hack or an aimbot, as their ability. " +
+        "The teams are KERNEL and DAEMON.",
+      stack: ["Roblox Studio", "Luau"],
+      tags: ["games"],
+    },
+    {
+      title: "EAT THE WORLD",
+      about: "A Roblox simulator where you start tiny and grow by eating bigger and bigger things, zone by zone, up to whole universes.",
+      stack: ["Roblox Studio", "Luau"],
+      tags: ["games"],
+    },
+    {
+      title: "WWII tank combat",
+      about:
+        "A team Roblox game in the style of War Thunder. I'm building the tank side: switchable arcade and " +
+        "realistic modes, and module damage with an X-ray hit cam.",
+      stack: ["Roblox Studio", "Luau"],
+      tags: ["games"],
+    },
+  ],
+};

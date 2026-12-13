@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>notthepotato: hardware, firmware and tools</title>
+  <meta name="description" content="Projects by notthepotato: ESP32 radar scopes, a RISC-V lab on the Pico 2 W, an FPGA game that runs a buck converter, custom PCBs, Klipper add-ons and Linux tools.">
+  <meta property="og:title" content="notthepotato: hardware, firmware and tools">
+  <meta property="og:description" content="ESP32, RP2350, FPGA, PCB design, Klipper and Linux projects by notthepotato.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="top">
+    <a class="wordmark" href="./">notthepotato</a>
+    <nav aria-label="Elsewhere">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/notthepotato">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">I design boards, write firmware, and build the tools around them.</h1>
+        <p class="intro">Most of what I make starts with a cheap dev board and a problem I keep running into: missing the BIOS key, a printer that wastes a metre of filament on every runout, RISC-V homework that never touches real hardware. These are the builds that came out of it.</p>
+      </div>
+
+      <figure class="board-wrap">
+        <div id="board" class="board"></div>
+        <figcaption id="board-caption">Each pad is something I work with. Select one to see the projects that use it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title" tabindex="-1">
+      <div class="projects-head">
+        <h2 id="projects-title">Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects by skill" id="filters"></div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      </div>
+
+      <div class="group" id="group-featured">
+        <h3 class="group-title">Featured builds</h3>
+        <div id="featured"></div>
+      </div>
+
+      <div class="group" id="group-more">
+        <h3 class="group-title">More on GitHub</h3>
+        <table class="bom">
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Built with</th></tr>
+          </thead>
+          <tbody id="more"></tbody>
+        </table>
+      </div>
+
+      <div class="group" id="group-bench">
+        <h3 class="group-title">On the bench</h3>
+        <p class="group-note">In progress, without a public repo yet.</p>
+        <ul class="bench" id="bench"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Designed and built by notthepotato. The source for this site is <a href="https://github.com/notthepotato/notthepotato.github.io">on GitHub</a>.</p>
+  </footer>
+
+  <noscript><p class="noscript">The project list needs JavaScript. You can browse everything on <a href="https://github.com/notthepotato">GitHub</a> instead.</p></noscript>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
