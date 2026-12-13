@@ -57,13 +57,15 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 
 .top {
   max-width: var(--max); margin: 0 auto; padding: 22px var(--pad-x) 0;
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .wordmark {
+  display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--display); font-weight: 700; font-size: 1.25rem;
   color: var(--white); text-decoration: none; letter-spacing: 0.01em;
 }
-.top nav { display: flex; gap: 24px; }
+.wordmark img { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--white); }
+.top nav { display: flex; gap: clamp(14px, 3vw, 24px); }
 .top nav a { color: var(--dim); text-decoration: none; font-family: var(--display); font-weight: 500; }
 .top nav a:hover { color: var(--white); }
 
@@ -209,6 +211,24 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 .bench p { margin: 8px 0 0; }
 .bench .stack { font-size: 0.95rem; }
 
+/* ---------- about ---------- */
+
+.about { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10vw, 120px) var(--pad-x) 0; scroll-margin-top: 12px; }
+.about:focus { outline: none; }
+.about h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); }
+.about-grid {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px); align-items: start; margin-top: 32px;
+}
+.profile p { margin: 14px 0 0; max-width: 52ch; }
+.profile .about-lead { color: var(--white); font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin-top: 22px; }
+.avatar { margin: 0; display: flex; align-items: center; gap: 16px; }
+.avatar img { width: 128px; height: 128px; border-radius: 50%; border: 2px solid var(--white); display: block; }
+.avatar figcaption { color: var(--dim); font-size: 0.9rem; }
+.about-links { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 26px 0 0; padding-top: 20px; border-top: 1px solid var(--rule); }
+.about-links dt { color: var(--dim); font-family: var(--display); font-weight: 500; }
+.about-links dd { margin: 0; font-family: var(--display); font-weight: 600; overflow-wrap: anywhere; }
+
 /* ---------- footer ---------- */
 
 .foot { max-width: var(--max); margin: 40px auto 0; padding: 28px var(--pad-x) 48px; color: var(--dim); }
@@ -218,12 +238,13 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 /* ---------- small screens ---------- */
 
 @media (max-width: 860px) {
-  .feature, .feature.flip { grid-template-columns: minmax(0, 1fr); }
+  .feature, .feature.flip, .about-grid { grid-template-columns: minmax(0, 1fr); }
   .feature.flip .media { order: 0; }
 }
 
 @media (max-width: 720px) {
   .board-wrap { max-width: 440px; }
+  .top nav a[href^="https://github.com"] { display: none; }
   .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bom, .bom tbody, .bom tr, .bom tbody th, .bom td { display: block; width: auto; }
   .bom tr { padding: 18px 0; border-bottom: 1px solid var(--rule); }

@@ -11,6 +11,8 @@ Everything on the page comes from **`projects.js`**:
 - `bench`: things in progress that don't have a public repo yet.
 - `filters`: the pads on the circuit board. A project shows up under a pad when its `tags` include that pad's `id`. The board has room for 8 pads.
 
+The About section (your intro, links and the two drawings) is written straight into `index.html`, and its pictures live in `img/`.
+
 Change the file, commit, push, and the site updates in a minute or two.
 
 Pictures are loaded straight from each project's own repo (`raw.githubusercontent.com/...`), so a project's README images can be reused without copying them here.
@@ -23,6 +25,7 @@ Pictures are loaded straight from each project's own repo (`raw.githubuserconten
 | `style.css` | Colors, type and layout |
 | `app.js` | Draws the circuit board, the project list and the filters |
 | `projects.js` | The content |
+| `img/` | The two drawings used in the header and About section |
 | `favicon.svg` | Tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
