@@ -2,7 +2,10 @@
 // Add, remove or reorder projects here; index.html doesn't need to change.
 //
 // tags: which pads on the board a project lights up (ids from `filters`).
-// media.type: "img" (with src/alt), "pair" (two images side by side, in `items`), "code" (text), or "fpga" (built-in drawing).
+// media.type: "img" (with src/alt), "pair" (two images side by side, in `items`), "gallery" (groups of
+//   images with thumbnails and captions), "code" (text), or "fpga" (built-in drawing).
+// wide: true gives a project the full page width, with its pictures above the text. body can be one
+//   string or a list of paragraphs.
 // In `featured`, stack items are read as a sentence ("Built with A, B and C."), so add "a"/"an" where it reads better.
 
 const RAW = "https://raw.githubusercontent.com/notthepotato";
@@ -50,32 +53,62 @@ window.PORTFOLIO = {
     },
     {
       title: "DIY-Toaster",
+      wide: true,
       lead: "The electronics for my protogen helmet: a power board I designed, its firmware, and a touchscreen controller that talks to everything over ESP-NOW.",
-      body:
-        "The ToasterPDP board takes the battery pack through reverse-polarity protection into a buck regulator " +
-        "rated for 5 V at 10 A, senses current on both the battery and 5 V sides, and breaks out fans, I²C, serial " +
-        "and NeoPixels. A XIAO ESP32-C6 on the board runs a fuel gauge with a time-remaining estimate and warns about " +
-        "low battery and over-current. PROTO//DECK, on a 7-inch ESP32-S3 touchscreen, finds the helmet, the power " +
-        "board and any other nodes over ESP-NOW, shows live voltage and current, switches face animations and pushes " +
-        "LED effects, all through ProtoLink, a small packet protocol I wrote for it.",
+      body: [
+        "ToasterPDP is the power board. A TI LM61495 buck regulator turns the battery pack (4 to 36 V in) into 5 V at up to 10 A, " +
+          "behind reverse-polarity protection on its own IC, with current sensing on both the battery and 5 V sides. " +
+          "It breaks out headers for fans, I²C, serial and NeoPixels, and a XIAO ESP32-C6 plugs straight into it.",
+        "The XIAO's firmware runs a fuel gauge that counts amp-hours and corrects itself against the battery voltage, estimates " +
+          "time remaining, drives a 25 kHz PWM fan, and raises warnings for low battery, over-current and over-temperature " +
+          "over USB, a serial header and ESP-NOW.",
+        "PROTO//DECK is the controller, on a 7-inch ESP32-S3 CrowPanel touchscreen. It boots with a CRT flash, a BIOS-style " +
+          "hardware check and a real radio sweep, then finds the helmet, the power board and any other nodes over ESP-NOW. " +
+          "Its pages cover node discovery, face animations, live voltage and current charts, twelve LED effect presets, " +
+          "a full terminal (also over USB serial) and system settings. Everything talks ProtoLink, a small packet protocol " +
+          "I wrote for it, and the helmet side is a drop-in patch for NCPlyn's ProtoESP.",
+      ],
       stack: ["C++", "a XIAO ESP32-C6", "an ESP32-S3 CrowPanel", "ESP-NOW", "LVGL", "NCPlyn's ProtoESP"],
       tags: ["pcb", "esp32"],
-      note: "The controller and power-board firmware have been tested in a simulator; first runs on the real hardware are next.",
-      links: [{ label: "Code and board files on GitHub", href: `${GH}/DIY-Toaster` }],
+      note: "The controller and power-board firmware have been tested in a simulator, which is where these screenshots come from. First runs on the real hardware are next.",
+      links: [
+        { label: "Code and board files on GitHub", href: `${GH}/DIY-Toaster` },
+        { label: "Schematic (PDF)", href: `${GH}/DIY-Toaster/blob/master/PCB%20stuff/BMS-Power%20Supply/Schematic/Schematic.pdf` },
+        { label: "PCB layout PDFs", href: `${GH}/DIY-Toaster/tree/master/PCB%20stuff/BMS-Power%20Supply/PCB%20Layout` },
+        { label: "Bill of materials", href: `${GH}/DIY-Toaster/blob/master/Parts/Proot%20PDP/Proot%20test%20board%20BOM.ods` },
+        { label: "PROTO//DECK documentation", href: `${GH}/DIY-Toaster/tree/master/ProtoDeck-Suite` },
+      ],
       media: {
-        type: "pair",
-        ratio: "2 / 1",
-        items: [
+        type: "gallery",
+        groups: [
           {
-            src: "img/toaster-pdp-top.jpg",
-            alt: "3D render of the top of the ToasterPDP board: labelled headers for I2C, serial, fan, 5 V and GND, a NeoPixel, and a protogen drawn in the silkscreen.",
+            label: "ToasterPDP power board",
+            items: [
+            { src: "img/toaster/pdp-renders.jpg", thumb: "img/toaster/thumbs/pdp-renders.jpg", caption: "3D renders of the top and bottom of the board.", alt: "3D renders of the ToasterPDP board side by side: the top with labelled headers and a protogen drawn in the silkscreen, the bottom with a large power inductor and the text Designed by notthepotato." },
+            { src: "img/toaster/schematic.png", thumb: "img/toaster/thumbs/schematic.jpg", caption: "The schematic: the 4–36 V to 5 V buck regulator, reverse-polarity protection, current sensing and headers.", alt: "Schematic sheet with blocks for the LM61495 5 V regulator, pins and headers, reverse-polarity protection, input and output current sensing, and a XIAO ESP32-C6 pinout." },
+            { src: "img/toaster/top-layer.png", thumb: "img/toaster/thumbs/top-layer.jpg", caption: "Top copper layer.", alt: "The board's top copper layer, drawn in red." },
+            { src: "img/toaster/bottom-layer.png", thumb: "img/toaster/thumbs/bottom-layer.jpg", caption: "Bottom copper layer.", alt: "The board's bottom copper layer, drawn in blue." },
+            ],
           },
           {
-            src: "img/toaster-pdp-bottom.jpg",
-            alt: "3D render of the bottom of the ToasterPDP board: a large power inductor, XIAO ESP32-C6 pin labels, and the silkscreen text 'Designed by notthepotato' and 'Toaster PDP and BMS 2026'.",
+            label: "PROTO//DECK controller",
+            items: [
+            { src: "img/toaster/overview.png", thumb: "img/toaster/thumbs/overview.jpg", caption: "All six controller pages at a glance.", alt: "Six PROTO//DECK screens in a grid: nodes, control, power, FX presets, terminal and system." },
+            { src: "img/toaster/boot-sequence.gif", thumb: "img/toaster/thumbs/boot-sequence.jpg", caption: "The boot sequence: CRT flash, BIOS-style hardware check, radio sweep and logo.", alt: "Animation of the PROTO//DECK boot: a CRT flash, a scrolling hardware check, a radio sweep listing nodes, and the logo." },
+            { src: "img/toaster/1-nodes.png", thumb: "img/toaster/thumbs/1-nodes.jpg", caption: "Nodes: a channel sweep finds the helmet and other ESP-NOW nodes.", alt: "Nodes: a channel sweep finds the helmet and other ESP-NOW nodes." },
+            { src: "img/toaster/2-control.png", thumb: "img/toaster/thumbs/2-control.jpg", caption: "Control: face animations, plus visor, ear and fan levels.", alt: "Control: face animations, plus visor, ear and fan levels." },
+            { src: "img/toaster/3-power.png", thumb: "img/toaster/thumbs/3-power.jpg", caption: "Power: live voltage, current, power and temperature from the helmet.", alt: "Power: live voltage, current, power and temperature from the helmet." },
+            { src: "img/toaster/3b-power-toasterpdp.png", thumb: "img/toaster/thumbs/3b-power-toasterpdp.jpg", caption: "Power, connected to the ToasterPDP board, with its battery gauge.", alt: "Power, connected to the ToasterPDP board, with its battery gauge." },
+            { src: "img/toaster/4-fx.png", thumb: "img/toaster/thumbs/4-fx.jpg", caption: "FX: twelve LED effect presets with a live preview.", alt: "FX: twelve LED effect presets with a live preview." },
+            { src: "img/toaster/5-terminal.png", thumb: "img/toaster/thumbs/5-terminal.jpg", caption: "Terminal: the same command line that's available over USB serial.", alt: "Terminal: the same command line that's available over USB serial." },
+            { src: "img/toaster/5b-terminal-keyboard.png", thumb: "img/toaster/thumbs/5b-terminal-keyboard.jpg", caption: "Terminal with the on-screen keyboard.", alt: "Terminal with the on-screen keyboard." },
+            { src: "img/toaster/6-system.png", thumb: "img/toaster/thumbs/6-system.jpg", caption: "System: backlight, sleep, radio channel and board info.", alt: "System: backlight, sleep, radio channel and board info." },
+            { src: "img/toaster/boot-1-bios.png", thumb: "img/toaster/thumbs/boot-1-bios.jpg", caption: "Boot, step 1: the BIOS-style hardware check.", alt: "Boot, step 1: the BIOS-style hardware check." },
+            { src: "img/toaster/boot-2-sweep.png", thumb: "img/toaster/thumbs/boot-2-sweep.jpg", caption: "Boot, step 2: sweeping the radio channels for nodes.", alt: "Boot, step 2: sweeping the radio channels for nodes." },
+            { src: "img/toaster/boot-3-logo.png", thumb: "img/toaster/thumbs/boot-3-logo.jpg", caption: "Boot, step 3: the logo reveal.", alt: "Boot, step 3: the logo reveal." },
+            ],
           },
         ],
-        caption: "Top and bottom of the ToasterPDP power board.",
       },
     },
     {

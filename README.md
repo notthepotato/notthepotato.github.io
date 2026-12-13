@@ -25,7 +25,7 @@ Pictures are loaded straight from each project's own repo (`raw.githubuserconten
 | `style.css` | Colors, type and layout |
 | `app.js` | Draws the circuit board, the project list and the filters |
 | `projects.js` | The content |
-| `img/` | The two drawings used in the header and About section |
+| `img/` | The drawings in the header and About section, and the DIY-Toaster gallery (`img/toaster/`, with small previews in `thumbs/`) |
 | `favicon.svg` | Tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

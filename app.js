@@ -71,7 +71,67 @@
     </svg>`;
   }
 
+  const galleries = [];
+  function galleryHTML(m) {
+    const id = galleries.length;
+    const items = m.groups.flatMap((g) => g.items);
+    galleries.push(items);
+    let k = 0;
+    const groups = m.groups
+      .map(
+        (g) => `<div class="thumb-group"><p class="thumb-label">${esc(g.label)}</p><div class="thumbs">${g.items
+          .map((it) => {
+            const i = k++;
+            return `<button type="button" class="thumb" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(it.caption)}"><img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async"></button>`;
+          })
+          .join("")}</div></div>`
+      )
+      .join("");
+    const first = items[0];
+    return `<figure class="media gallery" data-gallery="${id}">
+      <div class="frame" style="aspect-ratio:16 / 9"><img class="gallery-main" src="${esc(first.src)}" alt="${esc(first.alt || first.caption)}" decoding="async"></div>
+      <div class="gallery-bar">
+        <p class="gallery-caption" aria-live="polite">${esc(first.caption)}</p>
+        <div class="gallery-nav"><button type="button" class="gallery-prev">Previous</button><span class="gallery-count">1 of ${items.length}</span><button type="button" class="gallery-next">Next</button></div>
+      </div>
+      ${groups}
+    </figure>`;
+  }
+
+  function wireGalleries() {
+    $$(".gallery").forEach((g) => {
+      const items = galleries[+g.dataset.gallery];
+      const main = $(".gallery-main", g), cap = $(".gallery-caption", g), count = $(".gallery-count", g);
+      const thumbs = $$(".thumb", g);
+      let cur = 0;
+      const show = (i) => {
+        cur = (i + items.length) % items.length;
+        const it = items[cur];
+        main.src = it.src;
+        main.alt = it.alt || it.caption;
+        cap.textContent = it.caption;
+        count.textContent = `${cur + 1} of ${items.length}`;
+        thumbs.forEach((t, j) => t.setAttribute("aria-pressed", j === cur ? "true" : "false"));
+        new Image().src = items[(cur + 1) % items.length].src; // warm up the next one
+      };
+      thumbs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
+      $(".gallery-prev", g).addEventListener("click", () => show(cur - 1));
+      $(".gallery-next", g).addEventListener("click", () => show(cur + 1));
+      g.addEventListener("keydown", (e) => {
+        if (!e.target.closest(".thumbs, .gallery-nav")) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const onThumb = e.target.classList.contains("thumb");
+          const from = onThumb ? +e.target.dataset.i : cur;
+          show(from + (e.key === "ArrowRight" ? 1 : -1));
+          if (onThumb) thumbs[cur].focus();
+        }
+      });
+    });
+  }
+
   function mediaHTML(m) {
+    if (m.type === "gallery") return galleryHTML(m);
     const ratio = m.ratio ? ` style="aspect-ratio:${esc(m.ratio)}"` : "";
     let inner = "";
     if (m.type === "img") {
@@ -92,21 +152,37 @@
   }
 
   function renderProjects() {
+    const paras = (p) => [].concat(p.body).map((t) => `<p>${esc(t)}</p>`).join("");
+    const note = (p) => (p.note ? `<p class="note">${esc(p.note)}</p>` : "");
     $("#featured").innerHTML = P.featured
-      .map(
-        (p, i) => `<article class="feature${i % 2 ? " flip" : ""}" data-tags="${esc(p.tags.join(" "))}">
+      .map((p, i) =>
+        p.wide
+          ? `<article class="feature wide" data-tags="${esc(p.tags.join(" "))}">
+        <div class="wide-head"><h4>${esc(p.title)}</h4><p class="lead">${esc(p.lead)}</p></div>
+        ${mediaHTML(p.media)}
+        <div class="wide-body">
+          <div class="wide-copy">${paras(p)}</div>
+          <div class="wide-side">
+            <p class="stack">Built with ${esc(list(p.stack))}.</p>
+            ${note(p)}
+            ${p.links.length ? `<ul class="link-list">${p.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>` : ""}
+          </div>
+        </div>
+      </article>`
+          : `<article class="feature${i % 2 ? " flip" : ""}" data-tags="${esc(p.tags.join(" "))}">
         ${mediaHTML(p.media)}
         <div class="feature-text">
           <h4>${esc(p.title)}</h4>
           <p class="lead">${esc(p.lead)}</p>
-          <p>${esc(p.body)}</p>
+          ${paras(p)}
           <p class="stack">Built with ${esc(list(p.stack))}.</p>
-          ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+          ${note(p)}
           ${p.links.length ? `<p class="links">${p.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}</p>` : ""}
         </div>
       </article>`
       )
       .join("");
+    wireGalleries();
 
     $("#more").innerHTML = P.more
       .map(
