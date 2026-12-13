@@ -2,7 +2,7 @@
 // Add, remove or reorder projects here; index.html doesn't need to change.
 //
 // tags: which pads on the board a project lights up (ids from `filters`).
-// media.type: "img" (with src/alt), "code" (text), or "fpga" (built-in drawing).
+// media.type: "img" (with src/alt), "pair" (two images side by side, in `items`), "code" (text), or "fpga" (built-in drawing).
 // In `featured`, stack items are read as a sentence ("Built with A, B and C."), so add "a"/"an" where it reads better.
 
 const RAW = "https://raw.githubusercontent.com/notthepotato";
@@ -97,6 +97,36 @@ window.PORTFOLIO = {
           "    li   a0, 10         # exit",
           "    ecall",
         ].join("\n"),
+      },
+    },
+    {
+      title: "DIY-Toaster",
+      lead: "The electronics for my protogen helmet: a power board I designed, its firmware, and a touchscreen controller that talks to everything over ESP-NOW.",
+      body:
+        "The ToasterPDP board takes the battery pack through reverse-polarity protection into a buck regulator " +
+        "rated for 5 V at 10 A, senses current on both the battery and 5 V sides, and breaks out fans, I²C, serial " +
+        "and NeoPixels. A XIAO ESP32-C6 on the board runs a fuel gauge with a time-remaining estimate and warns about " +
+        "low battery and over-current. PROTO//DECK, on a 7-inch ESP32-S3 touchscreen, finds the helmet, the power " +
+        "board and any other nodes over ESP-NOW, shows live voltage and current, switches face animations and pushes " +
+        "LED effects, all through ProtoLink, a small packet protocol I wrote for it.",
+      stack: ["C++", "a XIAO ESP32-C6", "an ESP32-S3 CrowPanel", "ESP-NOW", "LVGL", "NCPlyn's ProtoESP"],
+      tags: ["pcb", "esp32"],
+      note: "The controller and power-board firmware have been tested in a simulator; first runs on the real hardware are next.",
+      links: [{ label: "Code and board files on GitHub", href: `${GH}/DIY-Toaster` }],
+      media: {
+        type: "pair",
+        ratio: "2 / 1",
+        items: [
+          {
+            src: "img/toaster-pdp-top.jpg",
+            alt: "3D render of the top of the ToasterPDP board: labelled headers for I2C, serial, fan, 5 V and GND, a NeoPixel, and a protogen drawn in the silkscreen.",
+          },
+          {
+            src: "img/toaster-pdp-bottom.jpg",
+            alt: "3D render of the bottom of the ToasterPDP board: a large power inductor, XIAO ESP32-C6 pin labels, and the silkscreen text 'Designed by notthepotato' and 'Toaster PDP and BMS 2026'.",
+          },
+        ],
+        caption: "Top and bottom of the ToasterPDP power board.",
       },
     },
     {
@@ -208,15 +238,6 @@ window.PORTFOLIO = {
         "without an ST-Link. Every cycle-counted timing constant was re-timed for the faster chip.",
       stack: ["C++", "ESP32-S3", "PlatformIO"],
       tags: ["esp32"],
-    },
-    {
-      title: "DIY-Toaster",
-      href: `${GH}/DIY-Toaster`,
-      about:
-        "Electronics for my protogen helmet, built on ProtoESP, with a power distribution board I designed " +
-        "and a controller in progress.",
-      stack: ["C", "ESP32", "PCB design"],
-      tags: ["esp32", "pcb"],
     },
     {
       title: "GBS-Models",

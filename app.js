@@ -76,6 +76,10 @@
     let inner = "";
     if (m.type === "img") {
       inner = `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async" style="object-fit:${esc(m.fit || "cover")};object-position:${esc(m.position || "50% 50%")}">`;
+    } else if (m.type === "pair") {
+      inner = `<div class="pair">${m.items
+        .map((it) => `<img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async">`)
+        .join("")}</div>`;
     } else if (m.type === "code") {
       inner = `<pre class="asm"><code>${highlightAsm(m.text)}</code></pre>`;
     } else if (m.type === "fpga") {
