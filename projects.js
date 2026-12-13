@@ -49,6 +49,36 @@ window.PORTFOLIO = {
       },
     },
     {
+      title: "DIY-Toaster",
+      lead: "The electronics for my protogen helmet: a power board I designed, its firmware, and a touchscreen controller that talks to everything over ESP-NOW.",
+      body:
+        "The ToasterPDP board takes the battery pack through reverse-polarity protection into a buck regulator " +
+        "rated for 5 V at 10 A, senses current on both the battery and 5 V sides, and breaks out fans, I²C, serial " +
+        "and NeoPixels. A XIAO ESP32-C6 on the board runs a fuel gauge with a time-remaining estimate and warns about " +
+        "low battery and over-current. PROTO//DECK, on a 7-inch ESP32-S3 touchscreen, finds the helmet, the power " +
+        "board and any other nodes over ESP-NOW, shows live voltage and current, switches face animations and pushes " +
+        "LED effects, all through ProtoLink, a small packet protocol I wrote for it.",
+      stack: ["C++", "a XIAO ESP32-C6", "an ESP32-S3 CrowPanel", "ESP-NOW", "LVGL", "NCPlyn's ProtoESP"],
+      tags: ["pcb", "esp32"],
+      note: "The controller and power-board firmware have been tested in a simulator; first runs on the real hardware are next.",
+      links: [{ label: "Code and board files on GitHub", href: `${GH}/DIY-Toaster` }],
+      media: {
+        type: "pair",
+        ratio: "2 / 1",
+        items: [
+          {
+            src: "img/toaster-pdp-top.jpg",
+            alt: "3D render of the top of the ToasterPDP board: labelled headers for I2C, serial, fan, 5 V and GND, a NeoPixel, and a protogen drawn in the silkscreen.",
+          },
+          {
+            src: "img/toaster-pdp-bottom.jpg",
+            alt: "3D render of the bottom of the ToasterPDP board: a large power inductor, XIAO ESP32-C6 pin labels, and the silkscreen text 'Designed by notthepotato' and 'Toaster PDP and BMS 2026'.",
+          },
+        ],
+        caption: "Top and bottom of the ToasterPDP power board.",
+      },
+    },
+    {
       title: "CYD Human Detector",
       lead: "A handheld radar scope built from an ESP32 touchscreen board and a 24 GHz radar.",
       body:
@@ -97,36 +127,6 @@ window.PORTFOLIO = {
           "    li   a0, 10         # exit",
           "    ecall",
         ].join("\n"),
-      },
-    },
-    {
-      title: "DIY-Toaster",
-      lead: "The electronics for my protogen helmet: a power board I designed, its firmware, and a touchscreen controller that talks to everything over ESP-NOW.",
-      body:
-        "The ToasterPDP board takes the battery pack through reverse-polarity protection into a buck regulator " +
-        "rated for 5 V at 10 A, senses current on both the battery and 5 V sides, and breaks out fans, I²C, serial " +
-        "and NeoPixels. A XIAO ESP32-C6 on the board runs a fuel gauge with a time-remaining estimate and warns about " +
-        "low battery and over-current. PROTO//DECK, on a 7-inch ESP32-S3 touchscreen, finds the helmet, the power " +
-        "board and any other nodes over ESP-NOW, shows live voltage and current, switches face animations and pushes " +
-        "LED effects, all through ProtoLink, a small packet protocol I wrote for it.",
-      stack: ["C++", "a XIAO ESP32-C6", "an ESP32-S3 CrowPanel", "ESP-NOW", "LVGL", "NCPlyn's ProtoESP"],
-      tags: ["pcb", "esp32"],
-      note: "The controller and power-board firmware have been tested in a simulator; first runs on the real hardware are next.",
-      links: [{ label: "Code and board files on GitHub", href: `${GH}/DIY-Toaster` }],
-      media: {
-        type: "pair",
-        ratio: "2 / 1",
-        items: [
-          {
-            src: "img/toaster-pdp-top.jpg",
-            alt: "3D render of the top of the ToasterPDP board: labelled headers for I2C, serial, fan, 5 V and GND, a NeoPixel, and a protogen drawn in the silkscreen.",
-          },
-          {
-            src: "img/toaster-pdp-bottom.jpg",
-            alt: "3D render of the bottom of the ToasterPDP board: a large power inductor, XIAO ESP32-C6 pin labels, and the silkscreen text 'Designed by notthepotato' and 'Toaster PDP and BMS 2026'.",
-          },
-        ],
-        caption: "Top and bottom of the ToasterPDP power board.",
       },
     },
     {

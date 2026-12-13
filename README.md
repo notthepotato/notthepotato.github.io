@@ -13,7 +13,7 @@ Everything on the page comes from **`projects.js`**:
 
 The About section (your intro, links and the two drawings) is written straight into `index.html`, and its pictures live in `img/`.
 
-Change the file, commit, push, and the site updates in a minute or two.
+Change the file, commit, push, and the site updates in a minute or two. Browsers keep old copies for a while, so bump the `?v=` number on the `style.css`, `projects.js` and `app.js` links in `index.html` whenever you change one of those files.
 
 Pictures are loaded straight from each project's own repo (`raw.githubusercontent.com/...`), so a project's README images can be reused without copying them here.
 
