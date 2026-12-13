@@ -1,0 +1,29 @@
+# notthepotato.github.io
+
+My project portfolio, served by GitHub Pages at <https://notthepotato.github.io>.
+
+## Editing it
+
+Everything on the page comes from **`projects.js`**:
+
+- `featured`: the big rows with a picture, a description and links.
+- `more`: the table of other GitHub projects.
+- `bench`: things in progress that don't have a public repo yet.
+- `filters`: the pads on the circuit board. A project shows up under a pad when its `tags` include that pad's `id`. The board has room for 8 pads.
+
+Change the file, commit, push, and the site updates in a minute or two.
+
+Pictures are loaded straight from each project's own repo (`raw.githubusercontent.com/...`), so a project's README images can be reused without copying them here.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | Page structure |
+| `style.css` | Colors, type and layout |
+| `app.js` | Draws the circuit board, the project list and the filters |
+| `projects.js` | The content |
+| `favicon.svg` | Tab icon |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+To preview locally, open `index.html` in a browser.
