@@ -82,15 +82,18 @@ window.PORTFOLIO = {
     },
     {
       title: "VESPER",
-      lead: "My own AI assistant with Claude as the brain. It lives on my cyberdeck, and I can talk to it from my iPhone anywhere.",
+      lead: "My own AI assistant. It lives on my cyberdeck, answers most things with a local model, calls Claude for the hard ones, and I can talk to it from my iPhone anywhere.",
       body: [
         "Say \"Hey Siri, Vesper\" and a Shortcut sends what I said over Tailscale to the deck, where the Claude Agent SDK " +
           "works out the answer and my phone reads it back. On the deck itself it has its own chat page in CYBERDECK.",
-        "It can search the web, check the weather, report on my Klipper printers through Moonraker, and remember notes. " +
-          "It's locked down on purpose: no shell and no files, only the tools I give it. It runs on my Claude Pro plan " +
-          "through Anthropic's official login, so there's no API key to pay for.",
+        "Every question goes to the cheapest thing that can answer it. The time and notes are plain code. Chat, weather " +
+          "and my Klipper printers' status go to an abliterated Qwen3.5 running in Ollama on the deck, which is free and " +
+          "works offline. Only questions that need the web or real smarts go to Claude, through the Agent SDK on my Pro " +
+          "plan, so there's no API key to pay for.",
+        "It's locked down on purpose: no shell and no files, only the tools I give it. The deck's page shows which " +
+          "brain answered each message.",
       ],
-      stack: ["Python", "the Claude Agent SDK", "Starlette", "Tailscale", "an iPhone Shortcut", "a Raspberry Pi 5"],
+      stack: ["Python", "the Claude Agent SDK", "Ollama with Qwen3.5", "Starlette", "Tailscale", "an iPhone Shortcut", "a Raspberry Pi 5"],
       tags: ["linux", "klipper"],
       note: "Phase 1: text and the iPhone Shortcut. Voice on the deck itself comes next.",
       links: [
@@ -100,10 +103,10 @@ window.PORTFOLIO = {
       media: {
         type: "img",
         src: `${RAW}/Mini-Cyberdeck/master/docs/09_vesper.png`,
-        alt: "The cyberdeck's VESPER page: a status panel with the VESPER logo, model, conversation state and suggested questions, next to a chat where VESPER answers questions about the weather and a 3D printer.",
+        alt: "The cyberdeck's VESPER page: a status panel with the VESPER logo, the brain mode and local model, and suggested questions, next to a chat where each reply is labelled instant, on-device or claude.",
         fit: "contain",
         ratio: "28 / 17",
-        caption: "VESPER's page on my cyberdeck (with Claude stubbed out for this screenshot).",
+        caption: "VESPER's page on my cyberdeck: each reply says who answered (models stubbed out for this screenshot).",
       },
     },
     {
