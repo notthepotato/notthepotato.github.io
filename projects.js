@@ -34,7 +34,8 @@ window.PORTFOLIO = {
         "It runs from two 12 V cells through a 5 V buck converter straight into the GPIO header. " +
         "The UI boots like a BIOS, then gives you system dashboards, a fan tachometer read off a GPIO pin, " +
         "network and Wi-Fi survey tools for my own network, a USB serial console for a Bus Pirate or ESP32, " +
-        "a LoRa mesh page that chats through a Meshtastic T-Beam on USB, and a few desk tools. " +
+        "a LoRa mesh page that chats through a Meshtastic T-Beam on USB, a chat page for VESPER (my Claude-powered " +
+        "assistant, which runs on the deck), and a few desk tools. " +
         "It scales from a 40 × 12 terminal up to a full monitor.",
       stack: ["Python", "a Raspberry Pi 5", "lgpio for the fan tachometer", "a 3D-printed frame"],
       tags: ["linux", "cad"],
@@ -77,6 +78,32 @@ window.PORTFOLIO = {
         fit: "contain",
         ratio: "28 / 17",
         caption: "My cyberdeck's MESH page driving a MeshBoost node (a simulated one, for this screenshot).",
+      },
+    },
+    {
+      title: "VESPER",
+      lead: "My own AI assistant with Claude as the brain. It lives on my cyberdeck, and I can talk to it from my iPhone anywhere.",
+      body: [
+        "Say \"Hey Siri, Vesper\" and a Shortcut sends what I said over Tailscale to the deck, where the Claude Agent SDK " +
+          "works out the answer and my phone reads it back. On the deck itself it has its own chat page in CYBERDECK.",
+        "It can search the web, check the weather, report on my Klipper printers through Moonraker, and remember notes. " +
+          "It's locked down on purpose: no shell and no files, only the tools I give it. It runs on my Claude Pro plan " +
+          "through Anthropic's official login, so there's no API key to pay for.",
+      ],
+      stack: ["Python", "the Claude Agent SDK", "Starlette", "Tailscale", "an iPhone Shortcut", "a Raspberry Pi 5"],
+      tags: ["linux", "klipper"],
+      note: "Phase 1: text and the iPhone Shortcut. Voice on the deck itself comes next.",
+      links: [
+        { label: "Code on GitHub", href: `${GH}/Vesper` },
+        { label: "The deck it runs on", href: `${GH}/Mini-Cyberdeck` },
+      ],
+      media: {
+        type: "img",
+        src: `${RAW}/Mini-Cyberdeck/master/docs/09_vesper.png`,
+        alt: "The cyberdeck's VESPER page: a status panel with the VESPER logo, model, conversation state and suggested questions, next to a chat where VESPER answers questions about the weather and a 3D printer.",
+        fit: "contain",
+        ratio: "28 / 17",
+        caption: "VESPER's page on my cyberdeck (with Claude stubbed out for this screenshot).",
       },
     },
     {
