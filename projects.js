@@ -34,7 +34,8 @@ window.PORTFOLIO = {
         "It runs from two 12 V cells through a 5 V buck converter straight into the GPIO header. " +
         "The UI boots like a BIOS, then gives you system dashboards, a fan tachometer read off a GPIO pin, " +
         "network and Wi-Fi survey tools for my own network, a USB serial console for a Bus Pirate or ESP32, " +
-        "and a few desk tools. It scales from a 40 × 12 terminal up to a full monitor.",
+        "a LoRa mesh page that chats through a Meshtastic T-Beam on USB, and a few desk tools. " +
+        "It scales from a 40 × 12 terminal up to a full monitor.",
       stack: ["Python", "a Raspberry Pi 5", "lgpio for the fan tachometer", "a 3D-printed frame"],
       tags: ["linux", "cad"],
       links: [
@@ -49,6 +50,33 @@ window.PORTFOLIO = {
         position: "100% 50%",
         ratio: "8 / 9",
         caption: "The deck open on my desk, booting into CYBERDECK.",
+      },
+    },
+    {
+      title: "MeshBoost",
+      lead: "My fork of the Meshtastic firmware for LILYGO T-Beam LoRa radios, tuned for fewer lost messages and longer battery life. It still talks to every stock node and the phone apps.",
+      body: [
+        "If a direct message can't get through, it waits in an outbox and goes out again as soon as the other node " +
+          "is heard, and the phone flips it from failed to delivered. A DM to a node further away than the hop limit " +
+          "gets exactly the hops it needs.",
+        "On battery, a saver stretches broadcasts and GPS wake-ups as the charge drops, and the node learns how fast " +
+          "its battery drains to estimate the time left. New OLED screens show each link's margin above the radio's " +
+          "real decode floor, which makes aiming an antenna easy, and my cyberdeck can read and control all of it over USB.",
+      ],
+      stack: ["C++", "Meshtastic 2.8", "a LILYGO T-Beam (ESP32)", "LoRa", "PlatformIO", "GitHub Actions"],
+      tags: ["esp32"],
+      note: "Builds in GitHub Actions; not yet run on a real T-Beam.",
+      links: [
+        { label: "Code on GitHub", href: `${GH}/MeshBoost` },
+        { label: "Latest firmware build", href: `${GH}/MeshBoost/releases/tag/firmware-latest` },
+      ],
+      media: {
+        type: "img",
+        src: `${RAW}/Mini-Cyberdeck/master/docs/08_mesh.png`,
+        alt: "The cyberdeck's MESH page: a MeshBoost panel with link margin, signal and battery bars and saver, outbox and hop switches, a radio info panel, a node list with margin bars, and a chat with delivery ticks.",
+        fit: "contain",
+        ratio: "28 / 17",
+        caption: "My cyberdeck's MESH page driving a MeshBoost node (a simulated one, for this screenshot).",
       },
     },
     {
