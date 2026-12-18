@@ -30,3 +30,7 @@ Pictures are loaded straight from each project's own repo (`raw.githubuserconten
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 To preview locally, open `index.html` in a browser.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
