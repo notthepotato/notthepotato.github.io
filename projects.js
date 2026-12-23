@@ -63,6 +63,10 @@ window.PORTFOLIO = {
         "On battery, a saver stretches broadcasts and GPS wake-ups as the charge drops, and the node learns how fast " +
           "its battery drains to estimate the time left. New OLED screens show each link's margin above the radio's " +
           "real decode floor, which makes aiming an antenna easy, and my cyberdeck can read and control all of it over USB.",
+        "Stock firmware hands each incoming message to whichever connected app reads it first, so the phone app and a " +
+          "computer can't both be connected without missing messages. MeshBoost gives every app its own copy, and shows " +
+          "the cyberdeck what I type on the phone. It's built on Meshtastic's 2.8 development line with the upstream " +
+          "fixes merged in.",
       ],
       stack: ["C++", "Meshtastic 2.8", "a LILYGO T-Beam (ESP32)", "LoRa", "PlatformIO", "GitHub Actions"],
       tags: ["esp32"],
@@ -90,12 +94,16 @@ window.PORTFOLIO = {
           "and my Klipper printers' status go to an abliterated Qwen3.5 running in Ollama on the deck, which is free and " +
           "works offline. Only questions that need the web or real smarts go to Claude, through the Agent SDK on my Pro " +
           "plan, so there's no API key to pay for.",
-        "It's locked down on purpose: no shell and no files, only the tools I give it. The deck's page shows which " +
-          "brain answered each message.",
+        "Its tools: weather, the time anywhere, a calculator that knows SI prefixes and parallel resistors (handy for " +
+          "circuits homework), Wikipedia, the deck's own health, and my printers, which it can pause and resume. It sets " +
+          "reminders, and it tells me on its own when a reminder is due or a print finishes or fails: on the deck with a " +
+          "beep, and on my phone through ntfy.",
+        "It's locked down on purpose: no shell and no files, only the tools I give it. Cancelling a print is never up " +
+          "to a model; I have to say yes. The deck's page shows which brain answered each message.",
       ],
       stack: ["Python", "the Claude Agent SDK", "Ollama with Qwen3.5", "Starlette", "Tailscale", "an iPhone Shortcut", "a Raspberry Pi 5"],
       tags: ["linux", "klipper"],
-      note: "Phase 1: text and the iPhone Shortcut. Voice on the deck itself comes next.",
+      note: "Text, the iPhone Shortcut and push alerts work now. Voice on the deck itself comes next.",
       links: [
         { label: "Code on GitHub", href: `${GH}/Vesper` },
         { label: "The deck it runs on", href: `${GH}/Mini-Cyberdeck` },
