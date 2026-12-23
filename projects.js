@@ -179,21 +179,37 @@ window.PORTFOLIO = {
     },
     {
       title: "CYD Human Detector",
-      lead: "A handheld radar scope built from an ESP32 touchscreen board and a 24 GHz radar.",
+      lead: "A standalone radar scope that shows where people are, built from an ESP32 touchscreen board and a 24 GHz radar.",
       body:
-        "It tracks up to three people by distance and angle, draws their trails on a radar-style display, " +
-        "logs each arrival and departure to an SD card, and works out by itself which of three radar modules " +
-        "is plugged in. The radar frame parsers have unit tests that run on a PC and in GitHub Actions on every push.",
-      stack: ["C++", "PlatformIO", "an ESP32-2432S028R", "RD-03D, LD2450 or LD2410B radar modules", "GitHub Actions"],
+        "It tracks up to three people by distance and angle. A tracker turns the radar's jittery reports into steady, " +
+        "numbered people: it smooths their movement, keeps their numbers when they cross paths, and hides echoes. " +
+        "Zones can ignore a fan or alert only at a doorway. Settings are on the touch screen and in a web app the " +
+        "board serves itself, with a live radar view. Updates install over Wi-Fi or from an SD card, and one that " +
+        "doesn't start rolls back.",
+      note: "Version 2.0 has been tested in an ESP32 emulator with a simulated radar. Its first run on the real board is next.",
+      stack: ["C++", "PlatformIO", "an ESP32-2432S028R", "an RD-03D or LD2450 radar", "a JavaScript web app", "GitHub Actions"],
       tags: ["esp32"],
-      links: [{ label: "Code on GitHub", href: `${GH}/CYD-Human-Detector` }],
+      links: [{ label: "Code on GitHub", href: `${GH}/cyd-human-detector` }],
       media: {
-        type: "img",
-        src: `${RAW}/CYD-Human-Detector/master/docs/images/radar.gif`,
-        alt: "Animated radar screen: three numbered red dots walk in from the far edge leaving fading trails while the target list updates.",
-        fit: "contain",
-        ratio: "4 / 3",
-        caption: "Three people tracked by an RD-03D, drawn by the firmware's own rendering code.",
+        type: "gallery",
+        groups: [
+          {
+            label: "On the screen",
+            items: [
+            { src: `${RAW}/cyd-human-detector/master/docs/images/radar.gif`, thumb: `${RAW}/cyd-human-detector/master/docs/images/radar-3-people.png`, caption: "Three simulated people run through the real tracker, drawn by the firmware's own rendering code.", alt: "Animated radar screen: three numbered dots walk in from the far edge leaving fading trails while the people list updates." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/radar-zones.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/radar-zones.png`, caption: "Zones: an alert zone at a doorway and an ignore zone over a fan.", alt: "Radar screen with a red hatched alert zone holding one person and a grey ignore zone." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/settings-detection.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/settings-detection.png`, caption: "Detection settings on the touch screen.", alt: "Settings page with range, angle, sensitivity, smoothing and hold time." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/wifi-qr.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/wifi-qr.png`, caption: "Scan the QR code to join the detector's hotspot.", alt: "QR code beside the hotspot's name, password and web address." },
+            ],
+          },
+          {
+            label: "Web app",
+            items: [
+            { src: `${RAW}/cyd-human-detector/master/docs/images/web-live.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/web-live.png`, caption: "The live radar view on a phone.", alt: "Phone page with a live radar, nearest distance, people and visit counts." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/web-zones.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/web-zones.png`, caption: "Drawing zones by dragging on the radar.", alt: "Phone page with two zones drawn on the radar and listed below it." },
+            ],
+          },
+        ],
       },
     },
     {
