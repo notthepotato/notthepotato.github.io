@@ -250,13 +250,15 @@ window.PORTFOLIO = {
       title: "THE BIOS Deck",
       lead: "A tiny USB macro pad that gets you into the BIOS.",
       body:
-        "Pick the motherboard brand on the OLED with the rotary encoder, plug it in and reboot. It shows up as a " +
-        "USB keyboard and keeps tapping that brand's setup key through the boot screen, so you never miss the window. " +
+        "Pick the PC's brand on the OLED with the rotary encoder, press it and restart the PC. The Deck shows up as a " +
+        "USB keyboard, notices the restart by watching how it's found on USB, and then taps that brand's setup key " +
+        "until you're in, so you never miss the window and it never types into a running system by accident. " +
         "I designed the board in Altium around an RP2040-Zero, with an OLED, an encoder, two Cherry MX switches " +
         "and broken-out GPIO for later.",
-      stack: ["Altium Designer", "an RP2040-Zero", "USB HID", "an I²C OLED"],
+      stack: ["Altium Designer", "an RP2040-Zero", "C", "TinyUSB", "an I²C OLED"],
       tags: ["pcb", "rp2"],
-      links: [{ label: "Board files on GitHub", href: `${GH}/THE-Bios-Deck` }],
+      note: "The firmware is tested in an RP2040 emulator with a simulated PC, display and knob, but not yet on a real board.",
+      links: [{ label: "Board files and firmware on GitHub", href: `${GH}/THE-Bios-Deck` }],
       media: {
         type: "img",
         src: `${RAW}/THE-Bios-Deck/master/docs/Top-View.png`,
@@ -332,8 +334,8 @@ window.PORTFOLIO = {
       href: `${GH}/project-switchover`,
       about:
         "A USB stick that moves files, browser data, Wi-Fi networks, settings and an app list from Windows to Linux, " +
-        "and doubles as a multi-ISO boot stick with its own GRUB menu. Early: the migration tool has a full test " +
-        "suite, but it hasn't run on real hardware yet.",
+        "and doubles as a multi-ISO boot stick with its own GRUB menu. Every change is tested on real NTFS disk images and " +
+        "by booting the stick in an emulated PC, with Secure Boot too. It hasn't run on real hardware yet.",
       stack: ["Python", "GRUB", "Secure Boot"],
       tags: ["linux"],
     },
