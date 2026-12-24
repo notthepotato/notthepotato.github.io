@@ -33,7 +33,6 @@ Pictures are loaded straight from each project's own repo (`raw.githubuserconten
 | `cyberdeck/` | CYBERDECK and VESPER in the browser, made by `demo/build.py` in [Mini-Cyberdeck](https://github.com/notthepotato/Mini-Cyberdeck#development). `py/` is Pyodide 0.28.3. Build it again when either program changes |
 | `human-detector/index.html` | The CYD Human Detector's demo: a copy of [`docs/demo.html`](https://github.com/notthepotato/CYD-Human-Detector/blob/master/docs/demo.html) from its repo, made by `tools/demo/build.py` there. Copy it over again when that one changes |
 | `road-scanner/index.html` | Road Scanner's camera alerts as a web page. It lives only here; the alert rules match `ScannerModel.swift` in [the app](https://github.com/notthepotato/IOS-Police-Scanner), so change both |
-| `wearable-pb2/index.html` | Wearable PB2's demo, made by `web/build.py` in [its repo](https://github.com/notthepotato/Wearable-PB2). Copy `web/demo.html` over again when the watch code changes |
 | `favicon.svg` | Tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

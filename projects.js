@@ -363,16 +363,6 @@ window.PORTFOLIO = {
       tags: ["esp32"],
     },
     {
-      title: "Wearable PB2",
-      href: `${GH}/Wearable-PB2`,
-      try: { label: "Try it in your browser", href: "wearable-pb2/" },
-      about:
-        "A wrist computer for the PocketBeagle 2 that needs no phone: a clock, step counter, timer and stopwatch, " +
-        "and any script dropped in a folder becomes an app. Tested in simulation, not yet on a real board.",
-      stack: ["C", "Linux", "a PocketBeagle 2", "an I²C OLED"],
-      tags: ["linux"],
-    },
-    {
       title: "STM8 SWIM programmer",
       href: `${GH}/STM8-Motoron-firmware-dumper-`,
       about:
