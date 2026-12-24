@@ -190,7 +190,10 @@ window.PORTFOLIO = {
       note: "Every change is tested automatically in an ESP32 emulator with a simulated radar.",
       stack: ["C++", "PlatformIO", "an ESP32-2432S028R", "an RD-03D or LD2450 radar", "a JavaScript web app", "GitHub Actions"],
       tags: ["esp32"],
-      links: [{ label: "Code on GitHub", href: `${GH}/cyd-human-detector` }],
+      links: [
+        { label: "Try it in your browser", href: "human-detector/" },
+        { label: "Code on GitHub", href: `${GH}/cyd-human-detector` },
+      ],
       media: {
         type: "gallery",
         groups: [
