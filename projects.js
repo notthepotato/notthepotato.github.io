@@ -40,6 +40,7 @@ window.PORTFOLIO = {
       stack: ["Python", "a Raspberry Pi 5", "lgpio for the fan tachometer", "a 3D-printed frame"],
       tags: ["linux", "cad"],
       links: [
+        { label: "Try it in your browser", href: "cyberdeck/" },
         { label: "Code on GitHub", href: `${GH}/Mini-Cyberdeck` },
         { label: "Printables model", href: "https://www.printables.com/model/1882946-mini-cyber-deck" },
       ],
@@ -105,6 +106,7 @@ window.PORTFOLIO = {
       tags: ["linux", "klipper"],
       note: "Text, the iPhone Shortcut and push alerts work now. Voice on the deck itself comes next.",
       links: [
+        { label: "Try it in your browser", href: "cyberdeck/" },
         { label: "Code on GitHub", href: `${GH}/Vesper` },
         { label: "The deck it runs on", href: `${GH}/Mini-Cyberdeck` },
       ],

@@ -30,6 +30,7 @@ Pictures are loaded straight from each project's own repo (`raw.githubuserconten
 | `img/` | The drawings in the header and About section, and the DIY-Toaster gallery (`img/toaster/`, with small previews in `thumbs/`) |
 | `picorv-lab/index.html` | PicoRV Lab without a Pico: a copy of [`web/index.html`](https://github.com/notthepotato/picorv-lab/blob/master/web/index.html) from its repo. Copy it over again when that one changes |
 | `bios-deck/index.html` | THE BIOS Deck's demo, made by `demo/build.py` in [its repo](https://github.com/notthepotato/THE-Bios-Deck). Copy it over again when the firmware's menu changes |
+| `cyberdeck/` | CYBERDECK and VESPER in the browser, made by `demo/build.py` in [Mini-Cyberdeck](https://github.com/notthepotato/Mini-Cyberdeck#development). `py/` is Pyodide 0.28.3. Build it again when either program changes |
 | `human-detector/index.html` | The CYD Human Detector's demo: a copy of [`docs/demo.html`](https://github.com/notthepotato/CYD-Human-Detector/blob/master/docs/demo.html) from its repo, made by `tools/demo/build.py` there. Copy it over again when that one changes |
 | `road-scanner/index.html` | Road Scanner's camera alerts as a web page. It lives only here; the alert rules match `ScannerModel.swift` in [the app](https://github.com/notthepotato/IOS-Police-Scanner), so change both |
 | `favicon.svg` | Tab icon |
