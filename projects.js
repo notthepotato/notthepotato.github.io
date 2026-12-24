@@ -262,7 +262,10 @@ window.PORTFOLIO = {
       stack: ["Altium Designer", "an RP2040-Zero", "C", "TinyUSB", "an I²C OLED"],
       tags: ["pcb", "rp2"],
       note: "The firmware is tested in an RP2040 emulator with a simulated PC, display and knob, but not yet on a real board.",
-      links: [{ label: "Board files and firmware on GitHub", href: `${GH}/THE-Bios-Deck` }],
+      links: [
+        { label: "Try it in your browser", href: "bios-deck/" },
+        { label: "Board files and firmware on GitHub", href: `${GH}/THE-Bios-Deck` },
+      ],
       media: {
         type: "img",
         src: `${RAW}/THE-Bios-Deck/master/docs/Top-View.png`,
