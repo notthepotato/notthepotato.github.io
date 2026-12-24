@@ -252,7 +252,7 @@ window.PORTFOLIO = {
       body:
         "Pick the PC's brand on the OLED with the rotary encoder, press it and restart the PC. The Deck shows up as a " +
         "USB keyboard, notices the restart by watching how it's found on USB, and then taps that brand's setup key " +
-        "until you're in, so you never miss the window and it never types into a running system by accident. " +
+        "until you stop it, so you don't miss the window. While it waits, nothing gets typed into the running system. " +
         "I designed the board in Altium around an RP2040-Zero, with an OLED, an encoder, two Cherry MX switches " +
         "and broken-out GPIO for later.",
       stack: ["Altium Designer", "an RP2040-Zero", "C", "TinyUSB", "an I²C OLED"],
@@ -354,7 +354,8 @@ window.PORTFOLIO = {
       href: `${GH}/STM8-Motoron-firmware-dumper-`,
       about:
         "A port of esp-stlink to the ESP32-S3 in an M5 Cardputer, so stm8flash can read STM8 chips over SWIM " +
-        "without an ST-Link. Every cycle-counted timing constant was re-timed for the faster chip.",
+        "without an ST-Link. Every cycle-counted timing constant was re-timed for the faster chip, and one command " +
+        "dumps the whole chip. Tested against a simulated STM8, not yet a real one.",
       stack: ["C++", "ESP32-S3", "PlatformIO"],
       tags: ["esp32"],
     },

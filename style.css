@@ -276,6 +276,7 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 }
 
 @media (max-width: 720px) {
+  .top { flex-wrap: wrap; gap: 8px 16px; }
   .board-wrap { max-width: 440px; }
   .top nav a[href^="https://github.com"] { display: none; }
   .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

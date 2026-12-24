@@ -385,9 +385,21 @@
       status.textContent = "";
     }
     syncBoard();
+    // The address follows along, so a link can open the page with a filter on: ?skill=fpga
+    const url = new URL(location.href);
+    if (active) url.searchParams.set("skill", active);
+    else url.searchParams.delete("skill");
+    if (url.href !== location.href) {
+      try { history.replaceState(null, "", url); } catch { /* opened as a file */ }
+    }
   }
 
   renderProjects();
   drawBoard();
+  const wanted = new URLSearchParams(location.search).get("skill");
+  if (filters.some((f) => f.id === wanted)) {
+    setFilter(wanted);
+    if (!location.hash) $("#projects").scrollIntoView({ behavior: "instant" });
+  }
   narrowMQ.addEventListener("change", drawBoard);
 })();

@@ -11,6 +11,8 @@ Everything on the page comes from **`projects.js`**:
 - `bench`: things in progress that don't have a public repo yet.
 - `filters`: the pads on the circuit board. A project shows up under a pad when its `tags` include that pad's `id`. The board has room for 8 pads.
 
+A link can open the page with a filter already on: `https://notthepotato.github.io/?skill=fpga`, with any `id` from `filters`.
+
 The About section (your intro, links and the two drawings) is written straight into `index.html`, and its pictures live in `img/`.
 
 Change the file, commit, push, and the site updates in a minute or two. Browsers keep old copies for a while, so bump the `?v=` number on the `style.css`, `projects.js` and `app.js` links in `index.html` whenever you change one of those files.
