@@ -221,10 +221,14 @@ window.PORTFOLIO = {
         "Core 0 (Arm) runs Wi-Fi, the web server and the debugger. Core 1 is switched to its Hazard3 RISC-V core " +
         "at runtime and runs your program in user mode, fenced in by the PMP, so a bad pointer gives you an " +
         "explained fault instead of a crashed board. Single-step and back-step work by decoding each instruction " +
-        "and planting breakpoints, because Hazard3 has no hardware single-step.",
+        "and planting breakpoints, because Hazard3 has no hardware single-step. " +
+        "Without a Pico, the same page runs your program in its own simulator, checked against QEMU.",
       stack: ["C", "the Pico SDK", "RISC-V assembly", "WebSockets", "a JavaScript front end"],
       tags: ["rp2"],
-      links: [{ label: "Code on GitHub", href: `${GH}/picorv-lab` }],
+      links: [
+        { label: "Try it in your browser", href: "picorv-lab/" },
+        { label: "Code on GitHub", href: `${GH}/picorv-lab` },
+      ],
       media: {
         type: "code",
         caption: "A program you could run on it. Venus-style ecalls work as they do in Venus.",
