@@ -349,6 +349,7 @@ window.PORTFOLIO = {
     {
       title: "Road Scanner",
       href: `${GH}/IOS-Police-Scanner`,
+      try: { label: "Use the camera alerts in your browser", href: "road-scanner/" },
       about:
         "An iPhone app that speaks alerts for mapped speed and plate-reader cameras through CarPlay, paired with an " +
         "ESP32 sensor that listens for police Bluetooth gear and logs it to SD. GitHub Actions builds both the app " +

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road Scanner</title>
+<meta name="description" content="Spoken alerts for mapped speed cameras and plate readers near you, in a web page.">
+<meta name="theme-color" content="#0d1014">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-180.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root { --bg: #0d1014; --panel: #171c23; --line: #2b333e; --text: #eef2f7; --muted: #a3aebd; --go: #37c26d; --stop: #ff6b62; --alpr: #ffa033; --speed: #ff5a52; --me: #5aa9ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); display: grid; gap: 14px; }
+@media (min-width: 760px) { main { grid-template-columns: 1fr 1fr; align-items: start; column-gap: 28px; } h1, #alert { grid-column: 1 / -1; } }
+h1 { font-size: 1.3rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+button, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; min-height: 48px; padding: 8px 16px; }
+button { cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--me); outline-offset: 2px; }
+#go { width: 100%; min-height: 60px; font-size: 1.2rem; background: var(--go); border-color: var(--go); color: #04150a; }
+#go.on { background: transparent; border-color: var(--stop); color: var(--stop); }
+#alert { background: var(--alpr); color: #1c0f00; border-radius: 14px; padding: 14px 18px; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+#alert.speed { background: var(--speed); color: #200301; }
+#radar { width: 100%; aspect-ratio: 1; display: block; border-radius: 50%; background: var(--panel); max-width: min(100%, 70vh); margin: 0 auto; }
+.status { margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
+.row { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.row label { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--go); }
+ul { list-style: none; margin: 0 0 20px; padding: 0; }
+li { display: flex; gap: 14px; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 0; }
+li:first-child { border-top: 0; }
+li small { display: block; color: var(--muted); font-size: .9rem; }
+li .d { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--alpr); margin-right: 8px; }
+.key.speed { background: var(--speed); }
+.about { color: var(--muted); font-size: .95rem; }
+.about p { margin: 0 0 10px; }
+a { color: var(--me); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Road Scanner</h1>
+  <div id="alert" role="alert" hidden></div>
+  <section aria-label="Scanner">
+    <canvas id="radar" role="img" aria-label="Cameras around you. The list has the same ones in words."></canvas>
+    <p class="status" id="gps">Press Start before you drive off.</p>
+    <p class="status" id="cams"></p>
+  </section>
+  <section aria-label="Controls and lists">
+    <div class="row"><button id="go" type="button">Start scanning</button></div>
+    <div class="row">
+      <label>Warn me within <select id="radius"></select></label>
+      <label><input type="checkbox" id="voice"> Voice</label>
+      <button id="test" type="button">Test voice</button>
+      <button id="refresh" type="button" disabled>Update cameras</button>
+    </div>
+    <h2>Nearest cameras</h2>
+    <ul id="near"><li>Start scanning to see cameras near you.</li></ul>
+    <h2>Recent alerts</h2>
+    <ul id="log"><li>Nothing yet.</li></ul>
+    <div class="about">
+      <p>Keep this page open with the screen on. A web page can't use GPS once you lock the phone or switch to
+        another app; the <a href="https://github.com/notthepotato/IOS-Police-Scanner">iPhone app</a> can, and it
+        also works with the ESP32 sensor.</p>
+      <p>Cameras come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, so ones nobody has
+        mapped are missing. To get them, your rough position is sent to its public server, overpass-api.de.
+        They're then saved on this device and work without signal.</p>
+      <p>Set it up while parked, and let the voice do the rest.</p>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+// ---------------------------------------------------------------- geometry and words
+const RAD = Math.PI / 180;
+function distance(a, b) {
+  const h = Math.sin((b.lat - a.lat) * RAD / 2) ** 2 +
+    Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin((b.lon - a.lon) * RAD / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function bearing(a, b) {
+  const p1 = a.lat * RAD, p2 = b.lat * RAD, dl = (b.lon - a.lon) * RAD;
+  const deg = Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / RAD;
+  return (deg + 360) % 360;
+}
+const relative = (toward, heading) => (toward - heading + 540) % 360 - 180;   // 0 ahead, + right, - left
+function side(rel) {
+  if (rel == null) return null;
+  if (Math.abs(rel) <= 45) return "ahead";
+  if (Math.abs(rel) >= 135) return "behind you";
+  return rel > 0 ? "on your right" : "on your left";
+}
+const compass = (deg) => ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"][Math.floor((deg + 22.5) / 45) % 8];
+
+const metric = !/-(US|GB|LR|MM)\b/i.test(navigator.language || "en-US") && (navigator.language || "en").toLowerCase() !== "en";
+const RADII = metric ? [[200, "200 m"], [400, "400 m"], [800, "800 m"]] : [[160.9, "0.1 mile"], [402.3, "¼ mile"], [804.7, "½ mile"]];
+function short(m) {
+  if (metric) return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m / 10) * 10 + " m";
+  const ft = m * 3.28084;
+  return ft >= 1000 ? (m / 1609.344).toFixed(1) + " mi" : Math.round(ft / 10) * 10 + " ft";
+}
+function spoken(m) {
+  if (metric) return m >= 1000 ? (m / 1000).toFixed(1) + " kilometers" : Math.max(50, Math.round(m / 50) * 50) + " meters";
+  const ft = m * 3.28084, mi = m / 1609.344;
+  if (ft < 1200) return Math.max(100, Math.round(ft / 100) * 100) + " feet";
+  if (Math.abs(mi - 0.25) < 0.07) return "a quarter mile";
+  if (Math.abs(mi - 0.5) < 0.1) return "half a mile";
+  return mi.toFixed(1) + " miles";
+}
+const camName = (c) => c.speed ? "Speed camera" : /flock/i.test(c.label) ? "Flock camera" : "Plate reader camera";
+const fullName = (c) => (c.speed ? "Speed camera" : "Plate reader") + (c.label ? ` (${c.label})` : "");
+
+// ---------------------------------------------------------------- settings and saved cameras
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem("roadscanner." + k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("roadscanner." + k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+let radius = store.get("radius", RADII[1][0]);
+if (!RADII.some(([m]) => m === radius)) radius = RADII[1][0];
+let voiceOn = store.get("voice", true) !== false;
+let area = store.get("area", null);                 // {lat, lon, cams: [...]}
+if (!area || !Array.isArray(area.cams)) area = null;
+
+// ---------------------------------------------------------------- OpenStreetMap
+const COVER = 20000;                                // meters around you to download
+let downloading = false, lastTry = -Infinity;
+
+function parseDirections(raw) {
+  if (!raw) return [];
+  const names = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  const norm = (d) => ((d % 360) + 360) % 360;
+  const value = (t) => t === "" ? null : Number.isFinite(+t) ? norm(+t) : names.includes(t) ? names.indexOf(t) * 22.5 : null;
+  const out = [];
+  for (const part of raw.toUpperCase().split(";")) {
+    const t = part.trim(), one = value(t);
+    if (one != null) { out.push(one); continue; }
+    const ends = t.split("-").map((x) => value(x.trim()));          // "45-135": the middle of the range
+    if (ends.length === 2 && ends[0] != null && ends[1] != null) out.push(norm(ends[0] + norm(ends[1] - ends[0]) / 2));
+  }
+  return out.slice(0, 4);
+}
+function parseCameras(data) {
+  // Out of time or memory, the server still says "200 OK" with a partial list and a remark. Keep what we have then.
+  if (/error/i.test(data.remark || "")) throw new Error("the camera server is busy");
+  return data.elements.filter((e) => Number.isFinite(e.lat) && Number.isFinite(e.lon)).map((e) => {
+    const t = e.tags || {};
+    return { id: e.id, lat: e.lat, lon: e.lon, speed: t.highway === "speed_camera",
+             label: t.manufacturer || t.brand || t.operator || "", dirs: parseDirections(t["camera:direction"] || t.direction) };
+  });
+}
+async function download(at) {
+  if (downloading) return;
+  downloading = true; lastTry = Date.now(); showCams("Downloading cameras…"); buttons();
+  // Rounded to about 1 km: plenty for a 20 km circle, and the server needn't know more.
+  const near = { lat: Math.round(at.lat * 100) / 100, lon: Math.round(at.lon * 100) / 100 };
+  const around = `(around:${COVER},${near.lat},${near.lon})`;
+  const query = `[out:json][timeout:30];(node["highway"="speed_camera"]${around};` +
+    `node["man_made"="surveillance"]["surveillance:type"="ALPR"]${around};);out body;`;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  let problem = "";
+  try {
+    const r = await fetch("https://overpass-api.de/api/interpreter",
+      { method: "POST", body: new URLSearchParams({ data: query }), signal: stop.signal });
+    if (!r.ok) throw new Error(r.status === 429 || r.status === 504 ? "the camera server is busy" : "the camera server answered " + r.status);
+    area = { ...near, cams: parseCameras(await r.json()) };
+    if (!store.set("area", area)) problem = "Couldn't save them on this device, so they're gone when you close the page.";
+  } catch (e) {
+    problem = `Download failed (${e.name === "AbortError" ? "no answer" : e instanceof TypeError ? "no connection" : e.message}). ` +
+      (area ? "Using the saved cameras." : "It tries again in a minute.");
+  } finally {
+    clearTimeout(timer); downloading = false;
+  }
+  showCams(problem); buttons();
+  if (here) update();
+}
+function refreshIfNeeded() {
+  if (area && distance(area, here) <= COVER / 2) return;
+  if (Date.now() - lastTry > 60000) download(here);
+}
+function showCams(note) {
+  const n = area ? area.cams.length : 0;
+  $("cams").textContent = [area ? `${n} camera${n === 1 ? "" : "s"} saved on this device.` : "No cameras downloaded yet.", note].filter(Boolean).join(" ");
+}
+
+// ---------------------------------------------------------------- voice
+function say(text, always) {
+  if (!("speechSynthesis" in window) || !(voiceOn || always)) return;
+  speechSynthesis.resume();                          // Safari can stay paused after a call
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  speechSynthesis.speak(u);
+}
+
+// ---------------------------------------------------------------- alerts
+let running = false, watch = null, lock = null, here = null, heading = null, trail = null;
+const alerted = new Set();                          // cameras we're inside the alert distance of
+const GROUP = 75;                                   // meters; closer together than this is one alert
+let alertTimer = null;
+
+function onFix(p) {
+  if (!running) return;
+  const c = p.coords, fix = { lat: c.latitude, lon: c.longitude };
+  if (c.accuracy > 100) { $("gps").textContent = `Waiting for a better GPS fix (±${short(c.accuracy)} now).`; return; }
+  // Direction: from the GPS while moving, or worked out from the last 15 m where the browser doesn't say.
+  if (c.speed != null && c.speed <= 3) heading = null;
+  else if (Number.isFinite(c.heading) && c.speed != null) heading = c.heading;
+  if (!trail || p.timestamp - trail.time > 10000) { trail = { ...fix, time: p.timestamp }; if (c.speed == null) heading = null; }
+  else if (distance(trail, fix) >= Math.max(15, c.accuracy)) {
+    if (!Number.isFinite(c.heading) && !(c.speed <= 3 && c.speed != null)) heading = bearing(trail, fix);
+    trail = { ...fix, time: p.timestamp };
+  }
+  here = fix;
+  const v = c.speed == null || c.speed < 0 ? "" : metric ? `${Math.round(c.speed * 3.6)} km/h, ` : `${Math.round(c.speed * 2.23694)} mph, `;
+  $("gps").textContent = `GPS: ${v}±${short(c.accuracy)}.`;
+  buttons(); refreshIfNeeded(); update();
+}
+
+function update() {
+  const list = (area ? area.cams : []).map((cam) => {
+    const to = bearing(here, cam);
+    return { cam, d: distance(here, cam), to, rel: heading == null ? null : relative(to, heading) };
+  }).sort((a, b) => a.d - b.d);
+  const reset = radius * 1.5;                       // so GPS wobble doesn't repeat an alert
+  const behind = (x) => x.rel != null && Math.abs(x.rel) > 120;
+  for (const x of list) {
+    if (x.d > reset) { alerted.delete(x.cam.id); continue; }
+    if (!running || x.d > radius || alerted.has(x.cam.id) || behind(x)) continue;
+    const group = list.filter((o) => o === x || (o.d <= Math.min(radius + GROUP, reset) && camName(o.cam) === camName(x.cam) &&
+      !alerted.has(o.cam.id) && !behind(o) && distance(o.cam, x.cam) <= GROUP));
+    group.forEach((o) => alerted.add(o.cam.id));
+    announce(x, group.length);
+  }
+  $("near").replaceChildren(...(list.length ? list.slice(0, 5).map((x) => item(
+    x.cam.speed, fullName(x.cam), "to the " + compass(x.to) + (x.rel == null ? "" : ", " + side(x.rel)), short(x.d))) : [plain("None mapped near you.")]));
+  draw(list);
+}
+function announce(x, count) {
+  const name = count > 1 ? `${count} ${camName(x.cam)}s` : camName(x.cam), where = side(x.rel) || "nearby";
+  say(`${name} ${where}, ${spoken(x.d)}`);
+  const box = $("alert");
+  box.textContent = `${name} ${where}, ${short(x.d)}`;
+  box.className = x.cam.speed ? "speed" : ""; box.hidden = false;
+  clearTimeout(alertTimer); alertTimer = setTimeout(() => { box.hidden = true; }, 12000);
+  const log = $("log");
+  if (!log.dataset.used) { log.replaceChildren(); log.dataset.used = "1"; }
+  log.prepend(item(x.cam.speed, `${name} ${where}`, new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), short(x.d)));
+  while (log.children.length > 25) log.lastChild.remove();
+}
+function plain(text) { const li = document.createElement("li"); li.textContent = text; return li; }
+function item(speed, title, sub, right) {
+  const li = document.createElement("li"), a = document.createElement("span"), key = document.createElement("span");
+  const small = document.createElement("small"), d = document.createElement("span");
+  key.className = speed ? "key speed" : "key"; small.textContent = sub; d.className = "d"; d.textContent = right;
+  a.append(key, title, small); li.append(a, d);
+  return li;
+}
+
+// ---------------------------------------------------------------- the round view: your direction is up (north when stopped)
+function draw(list = []) {
+  const cv = $("radar"), size = cv.clientWidth, k = Math.min(3, devicePixelRatio || 1);
+  if (!size) return;
+  cv.width = cv.height = Math.round(size * k);
+  const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement), col = (n) => css.getPropertyValue(n).trim();
+  g.scale(k, k); g.translate(size / 2, size / 2);
+  const R = size / 2 - 4, range = radius * 2.5, up = heading ?? 0;
+  g.lineWidth = 1; g.strokeStyle = col("--line");
+  for (const f of [1 / 3, 2 / 3, 1]) { g.beginPath(); g.arc(0, 0, R * f, 0, 7); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, R * radius / range, 0, 7); g.fillStyle = col("--me") + "1f"; g.fill(); g.strokeStyle = col("--me"); g.stroke();
+  g.font = "600 14px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = col("--muted");
+  const n = (-up - 90) * RAD; g.fillText("N", Math.cos(n) * (R - 14), Math.sin(n) * (R - 14));
+  for (const x of list.filter((o) => o.d <= range).reverse()) {
+    const a = (x.to - up - 90) * RAD, r = R * x.d / range, px = Math.cos(a) * r, py = Math.sin(a) * r;
+    const color = col(x.cam.speed ? "--speed" : "--alpr");
+    g.fillStyle = color + "55";
+    for (const dir of x.cam.dirs || []) {
+      const m = (dir - up - 90) * RAD;
+      g.beginPath(); g.moveTo(px, py); g.arc(px, py, 30, m - 30 * RAD, m + 30 * RAD); g.fill();
+    }
+    g.beginPath(); g.arc(px, py, 8, 0, 7); g.fillStyle = color; g.fill(); g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke();
+  }
+  g.fillStyle = here ? col("--me") : col("--muted"); g.beginPath();
+  if (heading == null) g.arc(0, 0, 8, 0, 7);
+  else { g.moveTo(0, -13); g.lineTo(9, 10); g.lineTo(0, 5); g.lineTo(-9, 10); }
+  g.fill();
+}
+
+// ---------------------------------------------------------------- start and stop
+async function keepAwake() {
+  if (!running || !navigator.wakeLock || document.visibilityState !== "visible") return;
+  try { lock = await navigator.wakeLock.request("screen"); if (!running) lock.release(); } catch { /* low battery mode */ }
+}
+function buttons() {
+  $("go").textContent = running ? "Stop scanning" : "Start scanning"; $("go").classList.toggle("on", running);
+  $("refresh").disabled = !here || downloading;
+}
+function start() {
+  if (!navigator.geolocation) { $("gps").textContent = "This browser has no GPS access."; return; }
+  running = true; $("gps").textContent = "Waiting for GPS…";
+  say("Scanning");                                  // phones only allow speech that began with a tap
+  watch = navigator.geolocation.watchPosition(onFix, (e) => {
+    if (e.code === 1) { stop(); $("gps").textContent = "Location is turned off for this page. Allow it in your browser's settings, then press Start again."; }
+    else $("gps").textContent = "No GPS signal right now. It keeps trying.";
+  }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
+  keepAwake(); buttons();
+}
+function stop() {
+  running = false; navigator.geolocation.clearWatch(watch);
+  if (lock) { lock.release().catch(() => {}); lock = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  alerted.clear(); heading = null; trail = null;
+  $("alert").hidden = true; $("gps").textContent = "Stopped.";
+  $("near").replaceChildren(plain("Start scanning to see cameras near you.")); draw(); buttons();
+}
+$("go").onclick = () => running ? stop() : start();
+$("test").onclick = () => say("Road Scanner test. If you hear this through the car, alerts are working.", true);
+$("refresh").onclick = () => here && download(here);
+$("voice").checked = voiceOn;
+$("voice").onchange = (e) => { voiceOn = e.target.checked; store.set("voice", voiceOn); if (!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel(); };
+$("radius").append(...RADII.map(([m, t]) => new Option(t, m, false, m === radius)));
+$("radius").onchange = (e) => { radius = +e.target.value; store.set("radius", radius); if (running && here) update(); else draw(); };
+document.addEventListener("visibilitychange", keepAwake);   // the screen lock ends whenever you leave the page
+addEventListener("resize", () => running && here ? update() : draw());
+showCams(); draw();
+if (location.protocol === "https:" && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

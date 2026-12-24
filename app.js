@@ -188,7 +188,7 @@
       .map(
         (p) => `<tr data-tags="${esc(p.tags.join(" "))}">
         <th scope="row"><a href="${esc(p.href)}">${esc(p.title)}</a></th>
-        <td>${esc(p.about)}</td>
+        <td>${esc(p.about)}${p.try ? ` <a href="${esc(p.try.href)}">${esc(p.try.label)}</a>.` : ""}</td>
         <td class="stack">${esc(p.stack.join(", "))}</td>
       </tr>`
       )
