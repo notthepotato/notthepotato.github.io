@@ -222,7 +222,7 @@ window.PORTFOLIO = {
         "at runtime and runs your program in user mode, fenced in by the PMP, so a bad pointer gives you an " +
         "explained fault instead of a crashed board. Single-step and back-step work by decoding each instruction " +
         "and planting breakpoints, because Hazard3 has no hardware single-step. " +
-        "Without a Pico, the same page runs your program in its own simulator, checked against QEMU.",
+        "Without a Pico, the same page runs your program in its own simulator, checked against QEMU, and has exercises that check your code.",
       stack: ["C", "the Pico SDK", "RISC-V assembly", "WebSockets", "a JavaScript front end"],
       tags: ["rp2"],
       links: [
