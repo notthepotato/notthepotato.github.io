@@ -183,10 +183,11 @@ window.PORTFOLIO = {
       body:
         "It tracks up to three people by distance and angle. A tracker turns the radar's jittery reports into steady, " +
         "numbered people: it smooths their movement, keeps their numbers when they cross paths, and hides echoes. " +
-        "Zones can ignore a fan or alert only at a doorway. Settings are on the touch screen and in a web app the " +
-        "board serves itself, with a live radar view. Updates install over Wi-Fi or from an SD card, and one that " +
-        "doesn't start rolls back.",
-      note: "Version 2.0 has been tested in an ESP32 emulator with a simulated radar. Its first run on the real board is next.",
+        "Filter levels run from everything the radar sees to only clear movement, like the modes on a car's radar " +
+        "detector. Field calibration goes further: carry it around the place once, and it works out which filters " +
+        "stop it from showing people who aren't there. Settings are on the touch screen and in a web app the board " +
+        "serves itself. Updates install over Wi-Fi or from an SD card, and one that doesn't start rolls back.",
+      note: "Every change is tested automatically in an ESP32 emulator with a simulated radar.",
       stack: ["C++", "PlatformIO", "an ESP32-2432S028R", "an RD-03D or LD2450 radar", "a JavaScript web app", "GitHub Actions"],
       tags: ["esp32"],
       links: [{ label: "Code on GitHub", href: `${GH}/cyd-human-detector` }],
@@ -198,7 +199,8 @@ window.PORTFOLIO = {
             items: [
             { src: `${RAW}/cyd-human-detector/master/docs/images/radar.gif`, thumb: `${RAW}/cyd-human-detector/master/docs/images/radar-3-people.png`, caption: "Three simulated people run through the real tracker, drawn by the firmware's own rendering code.", alt: "Animated radar screen: three numbered dots walk in from the far edge leaving fading trails while the people list updates." },
             { src: `${RAW}/cyd-human-detector/master/docs/images/radar-zones.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/radar-zones.png`, caption: "Zones: an alert zone at a doorway and an ignore zone over a fan.", alt: "Radar screen with a red hatched alert zone holding one person and a grey ignore zone." },
-            { src: `${RAW}/cyd-human-detector/master/docs/images/settings-detection.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/settings-detection.png`, caption: "Detection settings on the touch screen.", alt: "Settings page with range, angle, sensitivity, smoothing and hold time." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/settings-filtering.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/settings-filtering.png`, caption: "Filter levels, from off to max, and the individual filters below them.", alt: "Filtering page with the level set to High and a list of individual filters." },
+            { src: `${RAW}/cyd-human-detector/master/docs/images/field-cal-3.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/field-cal-3.png`, caption: "The result of a field calibration, here from a simulated walk.", alt: "Field calibration result: fewer false people, the share of time a friend shows, and Discard and Keep buttons." },
             { src: `${RAW}/cyd-human-detector/master/docs/images/wifi-qr.png`, thumb: `${RAW}/cyd-human-detector/master/docs/images/wifi-qr.png`, caption: "Scan the QR code to join the detector's hotspot.", alt: "QR code beside the hotspot's name, password and web address." },
             ],
           },
