@@ -40,4 +40,4 @@ To preview locally, open `index.html` in a browser.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Except `human-detector/`, the heart beat sensor's demo: that's under the [PolyForm Noncommercial License](https://github.com/notthepotato/CYD-Human-Detector/blob/master/LICENSE), like the sensor itself. Selling it needs permission.
