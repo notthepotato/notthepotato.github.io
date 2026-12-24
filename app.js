@@ -303,11 +303,11 @@
     pads.forEach((p) => {
       const { x, y, w, h } = p.pad;
       const label = esc(p.f.label);
-      const aria = `${p.f.long || p.f.label}: ${plural(p.f.n, "project")}`;
+      const aria = `${p.f.label} ${plural(p.f.n, "project")}`; // starts with what the pad says, for voice control
       o.push(`<g class="pad" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(aria)}" data-id="${p.f.id}" style="--d:${(p.idx * 0.07).toFixed(2)}s">`);
       o.push(`<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="8" class="pad-ring"/>`);
       o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="pad-copper"/>`);
-      o.push(`<text x="${x + w / 2}" y="${y + h / 2}" dy="${(p.fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${p.fs}" class="pad-label">${label}</text>`);
+      o.push(`<text x="${x + w / 2}" y="${y + h / 2}" dy="${(p.fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${p.fs}" class="pad-label">${label}</text> `);
       if (p.countBelow) {
         const tx = p.right ? x : x + w;
         o.push(`<text x="${tx}" y="${y + h + 20}" text-anchor="${p.right ? "start" : "end"}" font-size="14" class="silk dim">${plural(p.f.n, "project")}</text>`);

@@ -1,4 +1,12 @@
 /* Palette: black and white. A matte black board with white silkscreen and bare pads. */
+/* Fonts are served from here (SIL Open Font License, see fonts/), so the page waits for nobody else. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/chakra-petch-500.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/chakra-petch-600.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-700.woff2") format("woff2"); }
+
 :root {
   --bg: #000000;
   --bg-raised: #0c0c0c;
@@ -81,6 +89,8 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 .intro { max-width: 60ch; margin: 22px 0 0; font-size: 1.15rem; color: var(--text); }
 
 .board-wrap { margin: clamp(32px, 4vw, 48px) 0 0; }
+/* room for the drawing before app.js adds it, so nothing below jumps */
+.board { aspect-ratio: 1200 / 500; }
 .board svg { display: block; width: 100%; height: auto; }
 .board-wrap figcaption { margin-top: 14px; color: var(--dim); font-size: 0.95rem; }
 
@@ -278,6 +288,7 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--white); margin: 0; fo
 @media (max-width: 720px) {
   .top { flex-wrap: wrap; gap: 8px 16px; }
   .board-wrap { max-width: 440px; }
+  .board { aspect-ratio: 400 / 560; }
   .top nav a[href^="https://github.com"] { display: none; }
   .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bom, .bom tbody, .bom tr, .bom tbody th, .bom td { display: block; width: auto; }
